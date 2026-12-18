@@ -21,17 +21,21 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(builtin_interfaces REQUIRED)
 
-set(msg_files
+set(interface_files
   "msg/CalibrationLimitValue.msg"
   "msg/CalibrationPointValue.msg"
   "msg/SignalingChannelState.msg"
   "msg/EightDofPlatformState.msg"
   "msg/ServoState.msg"
-  "msg/TwoDofLegState.msg")
+  "msg/TwoDofLegState.msg"
+  "msg/FootTargets.msg"
+  "srv/SetSpeed.srv")
 
 rosidl_generate_interfaces(${PROJECT_NAME}
-  ${msg_files})
+  ${interface_files}
+  DEPENDENCIES builtin_interfaces)
 
 ament_export_dependencies(rosidl_default_runtime)
 

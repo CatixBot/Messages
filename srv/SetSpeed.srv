@@ -1,0 +1,8 @@
+# /locomotion/set_linear_speed uses m/s, positive forward.
+# /locomotion/set_angular_speed uses rad/s, positive counterclockwise viewed from above.
+# The last accepted command replaces the previous one. Zero requests a stop.
+float64 speed
+---
+# Reports whether the motion request was accepted.
+bool success
+string message
