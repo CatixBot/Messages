@@ -22,6 +22,7 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(builtin_interfaces REQUIRED)
+find_package(trajectory_msgs REQUIRED)
 
 set(interface_files
   "msg/CalibrationLimitValue.msg"
@@ -31,11 +32,12 @@ set(interface_files
   "msg/ServoState.msg"
   "msg/TwoDofLegState.msg"
   "msg/FootTargets.msg"
-  "srv/SetSpeed.srv")
+  "srv/SetSpeed.srv"
+  "srv/CheckTrajectory.srv")
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${interface_files}
-  DEPENDENCIES builtin_interfaces)
+  DEPENDENCIES builtin_interfaces trajectory_msgs)
 
 ament_export_dependencies(rosidl_default_runtime)
 

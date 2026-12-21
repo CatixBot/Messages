@@ -1,0 +1,10 @@
+# Complete joint path. The first point at time zero is the assumed initial pose.
+# Remaining points have strictly increasing time_from_start.
+trajectory_msgs/JointTrajectory trajectory
+---
+# A path is valid if all poses and times are well formed and within calibrated travel.
+bool success
+# Multiply all segment times by this factor to meet the servo timing constraints.
+# A value <= 1 means the requested timing is already feasible.
+float64 minimum_time_scale
+string message
